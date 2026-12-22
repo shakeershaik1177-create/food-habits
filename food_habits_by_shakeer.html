@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOOD HABITS — Community Service Project by Shakeer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#114B2F',
+              dark: '#0A331F',
+              light: '#1B6340',
+            },
+            mintbg: '#F4F9F5',
+            ambercta: {
+              DEFAULT: '#F39C38',
+              hover: '#E08A24',
+            },
+            slateText: '#1F2937',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle animations and interactive plate transitions */
+    .plate-segment {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: 200px 200px;
+      cursor: pointer;
+    }
+    .plate-segment:hover {
+      transform: scale(1.03);
+      opacity: 0.94;
+    }
+    .challenge-item input:checked + div {
+      background-color: #1B6340;
+      border-color: #F39C38;
+    }
+    .challenge-item input:checked + div .check-circle {
+      background-color: #F39C38;
+      border-color: #F39C38;
+      color: #114B2F;
+    }
+    .challenge-item input:checked + div .check-text {
+      text-decoration: line-through;
+      color: #A7F3D0;
+    }
+  </style>
+</head>
+<body class="bg-mintbg text-slateText font-sans antialiased">
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-forest/95 backdrop-blur-md border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo / Title -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-ambercta flex items-center justify-center text-forest shadow-sm group-hover:scale-105 transition">
+            <i class="fa-solid fa-leaf text-lg"></i>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2.5">
+            <span class="font-heading font-extrabold text-white tracking-wide text-lg sm:text-xl leading-none">FOOD HABITS</span>
+            <span class="inline-block w-fit mt-1 sm:mt-0 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-ambercta border border-ambercta/40">
+              By Shakeer
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:text-white hover:bg-white/10 transition">Overview</a>
+          <a href="#healthy-plate" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:text-white hover:bg-white/10 transition">Healthy Plate</a>
+          <a href="#nutrients" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:text-white hover:bg-white/10 transition">Nutrients</a>
+          <a href="#smart-swaps" class="px-3 py-2 rounded-lg text-sm font-medium text-emerald-100 hover:text-white hover:bg-white/10 transition">Smart Swaps</a>
+          <a href="#challenge" class="ml-2 px-4 py-2 rounded-full text-sm font-bold bg-ambercta text-forest hover:bg-ambercta-hover transition shadow-sm">
+            7-Day Challenge
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-emerald-100 hover:text-white hover:bg-white/10 transition">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-forest-dark border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+      <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-emerald-100 hover:bg-white/10 hover:text-white">Overview</a>
+      <a href="#healthy-plate" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-emerald-100 hover:bg-white/10 hover:text-white">Healthy Plate</a>
+      <a href="#nutrients" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-emerald-100 hover:bg-white/10 hover:text-white">Nutrients</a>
+      <a href="#smart-swaps" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-emerald-100 hover:bg-white/10 hover:text-white">Smart Swaps</a>
+      <a href="#challenge" class="mobile-link block mt-2 px-3 py-2.5 rounded-lg text-base font-bold text-center bg-ambercta text-forest">7-Day Challenge</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (Deep Forest Green #114B2F) -->
+  <section id="top" class="relative bg-forest text-white overflow-hidden">
+    <!-- Subtle decorative background circles -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-forest-light/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-ambercta/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <p class="font-heading font-bold text-xs sm:text-sm tracking-[0.18em] uppercase text-ambercta">
+            COMMUNITY SERVICE PROJECT &bull; BY SHAKEER
+          </p>
+          <h1 class="font-heading font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-white">
+            FOOD<br />HABITS
+          </h1>
+          <p class="text-lg sm:text-xl lg:text-2xl text-emerald-50 font-medium leading-relaxed max-w-xl">
+            Small changes. Healthier lives. A community approach to better everyday choices.
+          </p>
+
+          <!-- Pill Badge -->
+          <div class="pt-1">
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ambercta text-forest font-heading font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg">
+              AWARENESS &bull; ACTION &bull; LASTING CHANGE
+            </span>
+          </div>
+
+          <div class="pt-3 flex flex-wrap gap-3">
+            <a href="#overview" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-forest font-semibold hover:bg-emerald-50 transition shadow-sm">
+              Explore Food Habits <i class="fa-solid fa-arrow-down text-sm"></i>
+            </a>
+            <a href="#challenge" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-forest-light text-white border border-white/20 font-semibold hover:bg-white/15 transition">
+              Start 7-Day Challenge
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Card (Styled white-bordered frame with custom SVG healthy bowl) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-white/90">
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-50 via-lime-50 to-amber-50 p-4 sm:p-6 flex flex-col items-center">
+              <span class="self-start text-forest font-heading font-bold text-sm mb-2">A Brighter Future</span>
+              <!-- Clean Inline SVG Healthy Meal Bowl Illustration -->
+              <svg viewBox="0 0 360 240" class="w-full h-auto max-w-sm drop-shadow-md" role="img" aria-label="Healthy balanced meal bowl illustration">
+                <!-- Wooden Table Surface -->
+                <rect x="0" y="185" width="360" height="55" rx="8" fill="#D4A373" opacity="0.35" />
+                <!-- Bowl Shadow -->
+                <ellipse cx="180" cy="198" rx="125" ry="18" fill="#0F3D26" opacity="0.18" />
+                <!-- Leafy Greens (Back Left) -->
+                <circle cx="115" cy="95" r="34" fill="#15803D" />
+                <circle cx="145" cy="80" r="28" fill="#22C55E" />
+                <circle cx="95" cy="118" r="24" fill="#16A34A" />
+                <!-- Broccoli Florets -->
+                <circle cx="185" cy="84" r="22" fill="#166534" />
+                <circle cx="205" cy="92" r="18" fill="#15803D" />
+                <!-- Bell Peppers (Right) -->
+                <ellipse cx="242" cy="96" rx="22" ry="16" fill="#F59E0B" />
+                <ellipse cx="262" cy="114" rx="18" ry="14" fill="#FB923C" />
+                <!-- Whole Grains / Quinoa Mound -->
+                <ellipse cx="170" cy="128" rx="46" ry="26" fill="#D6C29F" />
+                <circle cx="155" cy="122" r="3" fill="#92400E" opacity="0.5" />
+                <circle cx="172" cy="118" r="3" fill="#78350F" opacity="0.5" />
+                <circle cx="184" cy="128" r="3" fill="#92400E" opacity="0.5" />
+                <circle cx="164" cy="134" r="3" fill="#78350F" opacity="0.5" />
+                <!-- Cherry Tomatoes -->
+                <circle cx="122" cy="130" r="15" fill="#DC2626" />
+                <circle cx="117" cy="125" r="4" fill="#FCA5A5" opacity="0.7" />
+                <circle cx="145" cy="144" r="14" fill="#EF4444" />
+                <circle cx="141" cy="139" r="3.5" fill="#FCA5A5" opacity="0.7" />
+                <circle cx="110" cy="150" r="13" fill="#F97316" />
+                <!-- Grilled Protein Slices (Center Right) -->
+                <rect x="178" y="114" width="58" height="28" rx="12" transform="rotate(-12 178 114)" fill="#D97706" />
+                <line x1="188" y1="118" x2="202" y2="136" stroke="#78350F" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                <line x1="204" y1="114" x2="218" y2="132" stroke="#78350F" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+        <!-- Right Visual Card (Styled white-bordered frame with 'A Brighter Future' balanced meal bowl image) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-white/90">
+            <div class="relative rounded-2xl overflow-hidden bg-emerald-50">
+              <img
+                src="image_b25284.jpg"
+                alt="A Brighter Future — ceramic bowl on a wooden table filled with grilled protein, fresh avocado slices, red and yellow cherry tomatoes, leafy greens, broccoli, yellow peppers, and grains"
+                class="w-full h-auto object-cover rounded-2xl block"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x420/ECFDF5/114B2F?text=A+Brighter+Future';"
+              />
+            </div>
+            <p class="mt-3 text-center text-sm font-semibold text-forest">
+              Balanced choices begin with everyday meals
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OVERVIEW SECTION: "Why Food Habits Need Attention" -->
+  <section id="overview" class="py-16 sm:py-20 bg-mintbg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-10">
+        <p class="font-heading font-bold text-xs sm:text-sm tracking-widest uppercase text-emerald-700 mb-2">
+          01 &bull; UNDERSTAND THE ISSUE
+        </p>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-forest mb-4">
+          Why Food Habits Need Attention
+        </h2>
+        <div class="inline-block bg-emerald-100/90 border border-emerald-200 text-forest font-semibold px-5 py-3 rounded-xl shadow-sm">
+          Convenience should not replace nourishment.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Key Points with Orange Dots -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-900/5 space-y-5">
+            <div class="flex items-start gap-4">
+              <span class="w-3.5 h-3.5 mt-1.5 rounded-full bg-ambercta shrink-0 shadow-sm"></span>
+              <p class="text-base sm:text-lg font-semibold text-slateText">Frequent packaged and ultra-processed foods</p>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-3.5 h-3.5 mt-1.5 rounded-full bg-ambercta shrink-0 shadow-sm"></span>
+              <p class="text-base sm:text-lg font-semibold text-slateText">Excess added sugar, salt, and unhealthy fats</p>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-3.5 h-3.5 mt-1.5 rounded-full bg-ambercta shrink-0 shadow-sm"></span>
+              <p class="text-base sm:text-lg font-semibold text-slateText">Irregular meals or skipped meals</p>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-3.5 h-3.5 mt-1.5 rounded-full bg-ambercta shrink-0 shadow-sm"></span>
+              <p class="text-base sm:text-lg font-semibold text-slateText">Low intake of fruits, vegetables, and fibre</p>
+            </div>
+          </div>
+
+          <!-- BETTER DIRECTION Callout -->
+          <div class="bg-emerald-100/80 border-l-4 border-forest rounded-r-2xl p-5 shadow-sm">
+            <p class="font-heading font-bold text-sm uppercase tracking-wider text-forest mb-1">BETTER DIRECTION</p>
+            <p class="text-base font-semibold text-slateText">Plan ahead &bull; Read labels &bull; Choose variety</p>
+          </div>
+        </div>
+
+        <!-- Right: Side-by-Side Comparison Card -->
+        <div id="smart-swaps" class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-emerald-900/5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Unhealthy Habits Card -->
+              <div class="rounded-2xl overflow-hidden border-2 border-red-200 bg-red-50/40 flex flex-col">
+                <div class="bg-red-600 text-white py-3.5 px-4 text-center">
+                  <h3 class="font-heading font-extrabold text-lg">Unhealthy Habits</h3>
+                  <p class="text-xs font-medium text-red-100 uppercase tracking-wider">Junk Food & Processed</p>
+                </div>
+                <div class="p-5 flex-1 space-y-3 text-sm sm:text-base text-slateText">
+                  <div class="flex items-center justify-center py-2 text-red-500 text-4xl gap-4">
+                    <i class="fa-solid fa-burger"></i>
+                    <i class="fa-solid fa-bottle-water text-red-400"></i>
+                    <i class="fa-solid fa-cookie-bite"></i>
+                  </div>
+                  <ul class="space-y-2.5">
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-xmark text-red-500 mt-1 shrink-0"></i>
+                      <span>Deep-fried snacks, burgers, and packaged chips</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-xmark text-red-500 mt-1 shrink-0"></i>
+                      <span>Sugary sodas and high-calorie desserts</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-xmark text-red-500 mt-1 shrink-0"></i>
+                      <span>High sodium, refined flour, and trans fats</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-xmark text-red-500 mt-1 shrink-0"></i>
+                      <span>Short energy spikes followed by fatigue</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Healthy Choices Card -->
+              <div class="rounded-2xl overflow-hidden border-2 border-emerald-200 bg-emerald-50/50 flex flex-col">
+                <div class="bg-emerald-700 text-white py-3.5 px-4 text-center">
+                  <h3 class="font-heading font-extrabold text-lg">Healthy Choices</h3>
+                  <p class="text-xs font-medium text-emerald-100 uppercase tracking-wider">Home-Cooked Meals</p>
+                </div>
+                <div class="p-5 flex-1 space-y-3 text-sm sm:text-base text-slateText">
+                  <div class="flex items-center justify-center py-2 text-emerald-600 text-4xl gap-4">
+                    <i class="fa-solid fa-carrot"></i>
+                    <i class="fa-solid fa-apple-whole"></i>
+                    <i class="fa-solid fa-glass-water text-sky-500"></i>
+                  </div>
+                  <ul class="space-y-2.5">
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
+                      <span>Fresh vegetables, seasonal fruits, and nuts</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
+                      <span>Clean water instead of sweetened beverages</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
+                      <span>Full control over oil, salt, and hygiene</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
+                      <span>Steady energy, better focus, and immunity</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3 text-center text-xs sm:text-sm font-medium text-gray-500">
+              Notice patterns without blaming people &bull; Small swaps make a lasting difference
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BALANCED DIET & THE HEALTHY PLATE -->
+  <section id="healthy-plate" class="py-16 sm:py-20 bg-white border-y border-emerald-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="font-heading font-bold text-xs sm:text-sm tracking-widest uppercase text-emerald-700 mb-2">
+          02 &bull; BUILD A BALANCED PLATE
+        </p>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-forest mb-4">
+          The Healthy Plate: A Simple Guide
+        </h2>
+        <div class="bg-emerald-50 border border-emerald-200 text-forest font-semibold px-5 py-3 rounded-xl">
+          Balance and variety matter more than restrictive diets.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Interactive SVG Healthy Plate -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-sm bg-mintbg rounded-full p-5 shadow-inner border border-emerald-100">
+            <svg viewBox="0 0 400 400" class="w-full h-auto drop-shadow-md" role="img" aria-label="Interactive Healthy Plate Diagram">
+              <!-- Outer Plate Rim -->
+              <circle cx="200" cy="200" r="192" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="6" />
+              
+              <!-- Left Half: 50% Vegetables & Fruits -->
+              <path
+                id="seg-veg"
+                class="plate-segment"
+                data-info="½ PLATE: Vegetables & Fruits (50%) — Aim for colorful seasonal produce rich in vitamins, minerals, antioxidants, and fibre."
+                d="M 200 200 L 200 24 A 176 176 0 0 0 200 376 Z"
+                fill="#15803D"
+                stroke="#FFFFFF"
+                stroke-width="6"
+              />
+              <text x="115" y="185" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" text-anchor="middle" pointer-events="none">Vegetables</text>
+              <text x="115" y="212" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" text-anchor="middle" pointer-events="none">& Fruits</text>
+              <text x="115" y="242" fill="#DCFCE7" font-family="Inter, sans-serif" font-weight="700" font-size="20" text-anchor="middle" pointer-events="none">(50%)</text>
+
+              <!-- Top Right Quarter: 25% Whole Grains -->
+              <path
+                id="seg-grain"
+                class="plate-segment"
+                data-info="¼ PLATE: Whole Grains & Cereals (25%) — Choose brown rice, millets, oats, or whole wheat roti for sustained energy."
+                d="M 200 200 L 200 24 A 176 176 0 0 1 376 200 Z"
+                fill="#F59E0B"
+                stroke="#FFFFFF"
+                stroke-width="6"
+              />
+              <text x="275" y="128" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20" text-anchor="middle" pointer-events="none">Whole</text>
+              <text x="275" y="152" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20" text-anchor="middle" pointer-events="none">Grains</text>
+              <text x="275" y="178" fill="#FEF3C7" font-family="Inter, sans-serif" font-weight="700" font-size="18" text-anchor="middle" pointer-events="none">(25%)</text>
+
+              <!-- Bottom Right Quarter: 25% Protein -->
+              <path
+                id="seg-protein"
+                class="plate-segment"
+                data-info="¼ PLATE: Protein (25%) — Include dal, beans, chickpeas, eggs, paneer, fish, or lean meat for growth and tissue repair."
+                d="M 200 200 L 376 200 A 176 176 0 0 1 200 376 Z"
+                fill="#0284C7"
+                stroke="#FFFFFF"
+                stroke-width="6"
+              />
+              <text x="275" y="256" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="21" text-anchor="middle" pointer-events="none">Protein</text>
+              <text x="275" y="282" fill="#E0F2FE" font-family="Inter, sans-serif" font-weight="700" font-size="18" text-anchor="middle" pointer-events="none">(25%)</text>
+            </svg>
+          </div>
+          <!-- Dynamic Interactive Caption -->
+          <div id="plate-caption" class="mt-4 w-full max-w-md bg-forest text-white text-sm text-center px-4 py-3 rounded-xl shadow-sm">
+            Tap or hover any section of the plate to inspect its role.
+          </div>
+        </div>
+
+        <!-- 4 Breakdown Cards -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="bg-emerald-50/70 border-l-4 border-emerald-700 rounded-r-2xl p-6 shadow-sm hover:shadow-md transition">
+            <p class="font-heading font-extrabold text-lg text-forest mb-1">½ PLATE</p>
+            <p class="text-slateText font-medium text-base">Vegetables and fruit</p>
+            <p class="text-sm text-gray-600 mt-2">Rich in vitamins, minerals, antioxidants, and digestive fibre.</p>
+          </div>
+
+          <div class="bg-amber-50/80 border-l-4 border-ambercta rounded-r-2xl p-6 shadow-sm hover:shadow-md transition">
+            <p class="font-heading font-extrabold text-lg text-amber-900 mb-1">¼ PLATE</p>
+            <p class="text-slateText font-medium text-base">Whole grains or cereals</p>
+            <p class="text-sm text-gray-600 mt-2">Brown rice, millets, oats, and whole wheat for steady energy.</p>
+          </div>
+
+          <div class="bg-sky-50/80 border-l-4 border-sky-600 rounded-r-2xl p-6 shadow-sm hover:shadow-md transition">
+            <p class="font-heading font-extrabold text-lg text-sky-900 mb-1">¼ PLATE</p>
+            <p class="text-slateText font-medium text-base">Protein: dal, beans, eggs or other suitable foods</p>
+            <p class="text-sm text-gray-600 mt-2">Builds and repairs muscles while keeping you full longer.</p>
+          </div>
+
+          <div class="bg-white border-l-4 border-ambercta rounded-r-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition">
+            <p class="font-heading font-extrabold text-lg text-forest mb-1">ALSO INCLUDE</p>
+            <p class="text-slateText font-medium text-base">Water and suitable healthy fats</p>
+            <p class="text-sm text-gray-600 mt-2">Stay hydrated daily and use modest amounts of nuts, seeds, or healthy oils.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPLETE NUTRITION ESSENTIALS SUMMARY -->
+  <section id="nutrients" class="py-16 sm:py-20 bg-mintbg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="font-heading font-bold text-xs sm:text-sm tracking-widest uppercase text-emerald-700 mb-2">
+          03 &bull; NUTRITION ESSENTIALS
+        </p>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-forest mb-3">
+          Eat for Nourishment, Not Just Fullness
+        </h2>
+        <p class="text-lg text-gray-700">
+          A varied diet helps the body obtain essential nutrients. No single food provides everything—variety is the practical strategy.
+        </p>
+      </div>
+
+      <!-- 8-Card Comprehensive Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1. Carbohydrates -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-100 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-emerald-600 px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Carbohydrates</h3>
+            <i class="fa-solid fa-wheat-awn text-emerald-100"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full mb-3">Energy</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Whole grains, oats, brown rice, and millets — primary fuel for daily activity, stamina, and brain function.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Proteins -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sky-100 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-sky-600 px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Proteins</h3>
+            <i class="fa-solid fa-egg text-sky-100"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full mb-3">Growth & Repair</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Dal, beans, eggs, paneer, lean meats, and nuts — essential for muscle maintenance, immunity, and tissue repair.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Healthy Fats -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-lime-200 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-lime-600 px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Healthy Fats</h3>
+            <i class="fa-solid fa-seedling text-lime-100"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-lime-800 bg-lime-50 px-2.5 py-1 rounded-full mb-3">Body Functions</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Nuts, seeds, avocado, and olive or mustard oil — vital for vitamin absorption, hormone balance, and cell health.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Fibre & Whole Foods -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-teal-100 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-teal-600 px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Fibre & Whole Foods</h3>
+            <i class="fa-solid fa-spa text-teal-100"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-3">Digestive Health</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Vegetables, leafy greens, legumes, and whole grains — supports smooth digestion, steady blood sugar, and fullness.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Fruits -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-amber-100 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-amber-500 px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Fruits</h3>
+            <i class="fa-solid fa-apple-whole text-amber-100"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full mb-3">Vitamins & Minerals</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Seasonal fruits, citrus, berries, and bananas — packed with antioxidants, natural hydration, and micronutrients.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6. Added Sugars -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-orange-200 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-orange-600 px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Added Sugars</h3>
+            <i class="fa-solid fa-cubes-stacked text-orange-100"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-800 bg-orange-50 px-2.5 py-1 rounded-full mb-3">Watch & Limit</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Sugary drinks, sweets, and packaged desserts — limit excess intake to prevent energy crashes and metabolic risks.
+            </p>
+          </div>
+        </div>
+
+        <!-- 7. Home-Cooked Meals -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-emerald-200 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-forest px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Home-Cooked Meals</h3>
+            <i class="fa-solid fa-kitchen-set text-emerald-200"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-forest bg-emerald-50 px-2.5 py-1 rounded-full mb-3">Best Choice</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Freshly prepared meals allow full control over oil, salt, hygiene, ingredients, and balanced portion sizes.
+            </p>
+          </div>
+        </div>
+
+        <!-- 8. Junk Food & Ultra-Processed -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-red-200 flex flex-col hover:-translate-y-1 transition duration-200">
+          <div class="bg-red-600 px-5 py-3.5 text-white flex items-center justify-between">
+            <h3 class="font-heading font-bold text-base">Junk Food</h3>
+            <i class="fa-solid fa-triangle-exclamation text-red-100"></i>
+          </div>
+          <div class="p-5 flex-1">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-700 bg-red-50 px-2.5 py-1 rounded-full mb-3">Occasional Only</span>
+            <p class="text-sm text-gray-700 leading-relaxed">
+              Ultra-processed items are high in refined flour, sodium, and trans fats — best kept occasional rather than daily staples.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE 7-DAY HEALTHY FOOD CHALLENGE (Deep Forest Green) -->
+  <section id="challenge" class="py-16 sm:py-20 bg-forest text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="font-heading font-bold text-xs sm:text-sm tracking-[0.18em] uppercase text-ambercta mb-2">
+          04 &bull; COMMITMENT & CONCLUSION
+        </p>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-3">
+          Take the 7-Day Healthy Food Challenge
+        </h2>
+        <p class="text-emerald-100 text-lg sm:text-xl">
+          Start small, Stay consistent, Inspire others.
+        </p>
+      </div>
+
+      <!-- Progress Tracker -->
+      <div class="bg-forest-dark/70 border border-white/10 rounded-2xl p-5 mb-6 shadow-inner">
+        <div class="flex items-center justify-between text-sm font-semibold mb-2">
+          <span class="text-emerald-100">Your Daily Progress</span>
+          <span id="challenge-counter" class="text-ambercta font-heading font-bold">0 / 5 Completed</span>
+        </div>
+        <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+          <div id="challenge-progress-bar" class="h-full bg-ambercta rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Checklist -->
+      <div class="space-y-3.5">
+        <label class="challenge-item block cursor-pointer select-none">
+          <input type="checkbox" class="sr-only challenge-checkbox" />
+          <div class="flex items-center gap-4 bg-forest-light/60 hover:bg-forest-light border border-white/15 rounded-2xl px-5 py-4 transition">
+            <span class="check-circle w-7 h-7 rounded-full border-2 border-ambercta flex items-center justify-center text-transparent transition shrink-0">
+              <i class="fa-solid fa-check text-xs font-bold"></i>
+            </span>
+            <span class="check-text text-base sm:text-lg font-medium text-white">Add a serving of fruit or vegetables</span>
+          </div>
+        </label>
+
+        <label class="challenge-item block cursor-pointer select-none">
+          <input type="checkbox" class="sr-only challenge-checkbox" />
+          <div class="flex items-center gap-4 bg-forest-light/60 hover:bg-forest-light border border-white/15 rounded-2xl px-5 py-4 transition">
+            <span class="check-circle w-7 h-7 rounded-full border-2 border-ambercta flex items-center justify-center text-transparent transition shrink-0">
+              <i class="fa-solid fa-check text-xs font-bold"></i>
+            </span>
+            <span class="check-text text-base sm:text-lg font-medium text-white">Replace one sugary drink with water</span>
+          </div>
+        </label>
+
+        <label class="challenge-item block cursor-pointer select-none">
+          <input type="checkbox" class="sr-only challenge-checkbox" />
+          <div class="flex items-center gap-4 bg-forest-light/60 hover:bg-forest-light border border-white/15 rounded-2xl px-5 py-4 transition">
+            <span class="check-circle w-7 h-7 rounded-full border-2 border-ambercta flex items-center justify-center text-transparent transition shrink-0">
+              <i class="fa-solid fa-check text-xs font-bold"></i>
+            </span>
+            <span class="check-text text-base sm:text-lg font-medium text-white">Include a suitable protein source daily</span>
+          </div>
+        </label>
+
+        <label class="challenge-item block cursor-pointer select-none">
+          <input type="checkbox" class="sr-only challenge-checkbox" />
+          <div class="flex items-center gap-4 bg-forest-light/60 hover:bg-forest-light border border-white/15 rounded-2xl px-5 py-4 transition">
+            <span class="check-circle w-7 h-7 rounded-full border-2 border-ambercta flex items-center justify-center text-transparent transition shrink-0">
+              <i class="fa-solid fa-check text-xs font-bold"></i>
+            </span>
+            <span class="check-text text-base sm:text-lg font-medium text-white">Choose a home-cooked meal over junk food</span>
+          </div>
+        </label>
+
+        <label class="challenge-item block cursor-pointer select-none">
+          <input type="checkbox" class="sr-only challenge-checkbox" />
+          <div class="flex items-center gap-4 bg-forest-light/60 hover:bg-forest-light border border-white/15 rounded-2xl px-5 py-4 transition">
+            <span class="check-circle w-7 h-7 rounded-full border-2 border-ambercta flex items-center justify-center text-transparent transition shrink-0">
+              <i class="fa-solid fa-check text-xs font-bold"></i>
+            </span>
+            <span class="check-text text-base sm:text-lg font-medium text-white">Share one healthy habit with someone</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- Completion Message (hidden until all checked) -->
+      <div id="challenge-complete-msg" class="hidden mt-6 text-center bg-ambercta text-forest font-heading font-extrabold py-3 px-6 rounded-xl shadow-lg">
+        🎉 Amazing job! You've completed all 5 daily healthy food habits!
+      </div>
+
+      <!-- Quote in Amber -->
+      <p class="mt-10 text-center font-heading font-bold italic text-xl sm:text-2xl text-ambercta">
+        “Healthy food habits are built one choice at a time.”
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-forest-dark text-emerald-100 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-heading font-extrabold text-white text-lg">
+          Created by Shakeer <span class="text-ambercta">(Shakeer Shaik)</span>
+        </p>
+        <p class="text-sm text-emerald-200/80 mt-1">
+          Community Service Project — Food Habits | Sree Venkateswara College of Engineering, Nellore
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-medium">
+        <a href="#top" class="hover:text-ambercta transition"><i class="fa-solid fa-arrow-up mr-1"></i>Back to Top</a>
+        <a href="#overview" class="hover:text-ambercta transition">Overview</a>
+        <a href="#healthy-plate" class="hover:text-ambercta transition">Healthy Plate</a>
+        <a href="#nutrients" class="hover:text-ambercta transition">Nutrients</a>
+        <a href="#challenge" class="hover:text-ambercta transition">Challenge</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Healthy Plate Diagram
+    const plateSegments = document.querySelectorAll('.plate-segment');
+    const plateCaption = document.getElementById('plate-caption');
+
+    plateSegments.forEach((seg) => {
+      const updateCaption = () => {
+        plateCaption.textContent = seg.getAttribute('data-info');
+      };
+      seg.addEventListener('mouseenter', updateCaption);
+      seg.addEventListener('click', updateCaption);
+    });
+
+    // Interactive 7-Day Challenge Checklist
+    const checkboxes = document.querySelectorAll('.challenge-checkbox');
+    const counter = document.getElementById('challenge-counter');
+    const progressBar = document.getElementById('challenge-progress-bar');
+    const completeMsg = document.getElementById('challenge-complete-msg');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter((cb) => cb.checked).length;
+      const pct = Math.round((checked / total) * 100);
+
+      counter.textContent = `${checked} / ${total} Completed`;
+      progressBar.style.width = `${pct}%`;
+
+      if (checked === total) {
+        completeMsg.classList.remove('hidden');
+      } else {
+        completeMsg.classList.add('hidden');
+      }
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', updateProgress));
+  </script>
+</body>
+</html>
